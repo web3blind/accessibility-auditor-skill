@@ -1,6 +1,6 @@
 ---
 name: accessibility-auditor
-description: Comprehensive accessibility audit for websites, repositories, local projects, and app source code. Uses WCAG 2.1 / 2.2 references, GOST R 52872-2019, and platform-specific checklists with graceful degradation across different agent runtimes.
+description: Comprehensive accessibility audit for websites, repositories, local projects, app source and running interfaces. Uses WCAG 2.1 / 2.2 references, GOST R 52872-2019, and platform-specific checklists with graceful degradation across different agent runtimes.
 triggers:
   - audit accessibility
   - check accessibility
@@ -65,7 +65,7 @@ Use existing environment capabilities first.
 If richer checks are needed and the runtime allows extension, prefer the smallest approved tool that unlocks the missing check.
 
 ### Web / browser-based
-- `@axe-core/cli`
+- local `axe-core` or `@axe-core/cli`
 - `pa11y`
 - `lighthouse`
 - `playwright`
@@ -75,6 +75,7 @@ If richer checks are needed and the runtime allows extension, prefer the smalles
 - framework linters already standard for the target stack
 
 ### Android
+- Android SDK platform tools (ADB) and UI Automator on the approved emulator
 - Android Lint
 - Accessibility Test Framework (ATF)
 
@@ -108,7 +109,8 @@ Policy:
 The user provides one of:
 - a URL: `https://example.com`
 - a GitHub repo: `https://github.com/user/repo`
-- a local path: `/home/user/myapp` or `./myapp`
+- a local path: `./myapp`
+- an authorized running desktop app or Android emulator, with or without source
 - multiple targets at once
 
 Then follow the workflow below.
@@ -116,6 +118,9 @@ Then follow the workflow below.
 ---
 
 ## Step 1: Detect Input Type and Gather Data
+
+### Running application or interactive flow
+Use [runtime UI checks](references/runtime-ui.md) on an authorized Windows/Linux session, Android emulator, or browser. Match visible text against accessible names and roles, perform keyboard actions, inspect focus and verify the resulting state. Scope commands and captures to the designated test target. If unavailable, report only the evidence actually obtained. No extra software or screen reader is assumed.
 
 ### Website (URL)
 1. Fetch the page content.
@@ -163,7 +168,7 @@ Load the appropriate reference files:
 - `references/tools.md` — deeper verification tooling
 - `references/open-github-a11y-pr-cases.md` — turning a public accessibility issue into a small upstream PR, including the rendering-path verification gate
 
-Use `references/international-standards.md` only if needed as supplemental context.
+For web, JSX and Electron, apply the [axe-core and JSX rule crosswalk](references/web-rule-crosswalk.md). Check rule intent, applicability and exceptions; do not convert every advisory into a WCAG failure.
 
 ---
 
@@ -193,8 +198,8 @@ Always keep the report honest about which level was reached.
 ### For Websites — check ALL of the following when possible
 
 #### A. Perceivable
-- [ ] All images have descriptive `alt` text (not empty, not "image", not filename)
-- [ ] Decorative images have `alt=""` and `role="presentation"` where appropriate
+- [ ] Informative images have useful text alternatives; functional ones describe the action.
+- [ ] Decorative HTML images use empty alt and remain silent; no extra role is required.
 - [ ] Videos have captions (`<track kind="captions">`) or equivalent support
 - [ ] Audio has transcripts
 - [ ] Color is not the only way to convey information
@@ -233,7 +238,7 @@ Always keep the report honest about which level was reached.
 - [ ] State attributes such as `aria-expanded`, `aria-selected`, `aria-checked` match behavior
 
 #### E. Structure & Landmarks
-- [ ] Exactly one `<h1>` per page when appropriate
+- [ ] Check the main heading; a single H1 is a convention, not a standalone WCAG requirement.
 - [ ] Heading hierarchy is logical
 - [ ] Landmarks such as `<main>`, `<nav>`, `<header>`, `<footer>`, `<aside>` are used well
 - [ ] Links have descriptive text
@@ -395,7 +400,7 @@ If the environment cannot support browser rendering, local source search, or ric
 - recommend the smallest relevant next-step tools from `references/tools.md`
 
 ### Honesty for Native Apps
-Static analysis often finds roughly 40-60% of accessibility issues in native apps.
+Static coverage varies by application. Separate source findings, observed UI behavior and actual assistive technology tests.
 The following usually require running the real app with assistive technology:
 - real screen reader announcements
 - color contrast in rendered UI
@@ -412,7 +417,7 @@ For Russian public-sector or compliance-sensitive targets, map findings against:
 2. relevant Mincifry requirements from `references/gost-checklist.md`
 
 ### Large Targets
-If the target is large, prioritize:
+Do not impose a fixed file cap. Inventory relevant files, work in batches and label partial coverage explicitly. Prioritize:
 1. main page / entry points
 2. key user flows
 3. forms and interactive elements

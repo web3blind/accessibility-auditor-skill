@@ -2,7 +2,7 @@
 
 ## Important Note on Static vs Runtime Analysis
 
-Static source code analysis (without running the app) can catch ~40-60% of issues.
+Static analysis alone cannot verify behavior. For Android, see [live emulator checks](runtime-ui.md).
 The following ALWAYS require running the app + screen reader (TalkBack/VoiceOver):
 - Actual screen reader announcement accuracy
 - Color contrast (requires rendering)

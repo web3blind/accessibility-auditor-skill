@@ -1,8 +1,17 @@
 # Accessibility Auditor Skill
 
-A portable AI skill for comprehensive accessibility auditing of websites, GitHub repositories, local project folders, and mobile/desktop app source code.
+A portable AI skill for comprehensive accessibility auditing of websites, GitHub repositories, local project folders, mobile/desktop app source code, and authorized live interfaces.
 
 Built by a blind developer. Based on WCAG 2.1, WCAG 2.2 notes, GOST R 52872-2019, and the Russian Mincifry accessibility order.
+
+## Live interface checks
+
+Use an existing desktop driver on Windows or Linux, an isolated Android emulator, or browser tooling. Compare visible labels with accessible names, check keyboard actions and focus after dialogs, and measure contrast where reliable. No scanner installation or full source tree required. Live access is optional and separate from screen-reader testing.
+
+- [Live UI workflow](references/runtime-ui.md)
+- [Web rule crosswalk](references/web-rule-crosswalk.md): axe-core 4.14.1 and eslint-plugin-jsx-a11y 6.10.2. A review guide, not a replacement for executing either scanner.
+
+Example: “Using this test window, check whether I can open Settings with the keyboard, close it and return to the original control. Do not change settings.”
 
 ## What It Does
 

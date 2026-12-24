@@ -14,7 +14,7 @@ Check these in addition to WCAG 2.1 AA:
 | 2.4.11 Focus Not Obscured | Focused element not entirely hidden by sticky headers/footers. Check: `position: sticky` or `position: fixed` elements that could overlap focused content. |
 | 2.4.13 Focus Appearance | Focus indicator meets size (≥2px outline) and contrast (≥3:1) requirements. Check CSS `outline`, `box-shadow` on `:focus` — `outline: none` without replacement is a failure. |
 | 2.5.7 Dragging Movements | Drag-and-drop interactions have single-pointer alternatives. Check: `dragstart`/`drop` event handlers — is there a click/button alternative? |
-| 2.5.8 Target Size (Minimum) | Click targets ≥24×24 CSS px (except inline text links). Check: small icon buttons, close buttons, pagination links. |
+| 2.5.8 Target Size (Minimum) | Check 24×24 CSS px or adequate spacing and exceptions; see [rule crosswalk](web-rule-crosswalk.md). |
 | 3.2.6 Consistent Help | Help links/contacts appear in consistent location across pages. |
 | 3.3.7 Redundant Entry | Forms don't ask for info already provided in the same session. |
 | 3.3.8 Accessible Authentication | CAPTCHA has accessible alternative (audio, logic puzzle). |

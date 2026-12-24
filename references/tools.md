@@ -169,24 +169,15 @@ testWidgets('has correct semantics', (WidgetTester tester) async {
 
 | Tool | Type | Usage |
 |------|------|-------|
-| axe-windows (Microsoft) | CLI / .NET API | `AxeWindowsCLI.exe --processid <pid>` |
+| [Axe.Windows](https://www.nuget.org/packages/Axe.Windows) (Microsoft) | .NET library | Automated checks against running Windows applications |
 | Accessibility Insights for Windows | GUI + CLI | accessibilityinsights.io |
 | Inspect.exe | GUI | Windows SDK, inspects UIA tree |
 | AccEvent.exe | GUI | Windows SDK, monitors accessibility events |
 | NVDA | Screen reader | Free, download from nvaccess.org |
 | Narrator | Screen reader | Built into Windows |
 
-### axe-windows CLI
-```powershell
-# Install:
-dotnet tool install -g AxeWindowsCLI
-
-# Run against running app:
-AxeWindowsCLI --processid 1234
-
-# Run and save JSON report:
-AxeWindowsCLI --processid 1234 --outputdirectory C:\reports
-```
+### Axe.Windows integration
+Use [Microsoft's library documentation](https://github.com/microsoft/axe-windows) for a Windows test harness. Do not assume a standalone `AxeWindowsCLI` .NET tool exists on NuGet. UI Automation findings are not evidence of actual NVDA speech.
 
 ---
 

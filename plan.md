@@ -25,3 +25,7 @@ Keep the skill universal across agent runtimes by separating portable audit logi
 - No fake or missing file references remain.
 - README and SKILL tell the same story.
 - Skill remains practical for companies and developers.
+## Live application and rule coverage update
+
+- Added opt-in desktop and emulator checks with evidence boundaries and a versioned web/JSX rule index. No new runtime dependency.
+- Validate the portable package independently: links, rule sets, privacy and exact remote tree. Keep local operating instructions out of the public copy.
